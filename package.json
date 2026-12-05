@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode-capri-plugin",
+  "version": "0.1.0",
+  "description": "A restrained Capri-inspired theme and TUI companion for OpenCode",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./tui": "./src/tui.tsx"
+  },
+  "files": [
+    "src",
+    "theme",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests",
+    "validate:theme": "node scripts/validate-theme.mjs",
+    "preview:art": "node scripts/preview-art.ts",
+    "check": "npm run validate:theme && npm run test && npm run typecheck"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.4"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "devDependencies": {
+    "@opencode/theme": "2.4.4",
+    "@opentui/core": "0.9.12",
+    "@opentui/solid": "0.9.12",
+    "@types/node": "^26.6.11",
+    "solid-js": "1.9.17",
+    "typescript": "^7.0.2"
+  }
+}
